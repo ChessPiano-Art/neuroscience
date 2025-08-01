@@ -1,0 +1,53 @@
+
+preprocessing:
+  sampling_rate: 1000.0
+  filter_low: 0.5
+  filter_high: 100.0
+  notch_freq: 50.0
+  notch_quality: 30.0
+
+analysis:
+  frequency_bands:
+    delta: [0.5, 4]
+    theta: [4, 8]
+    alpha: [8, 13]
+    beta: [13, 30]
+    gamma: [30, 100]
+  
+  psd:
+    method: 'welch'
+    nperseg: 1024
+    overlap: 0.5
+  
+  spectrogram:
+    nperseg: 256
+    overlap: 0.75
+  
+  connectivity:
+    method: 'coherence'
+    frequency_range: [1, 50]
+
+visualization:
+  figsize: [12, 8]
+  dpi: 100
+  style: 'whitegrid'
+  color_palette: 'Set3'
+  interactive: true
+
+modeling:
+  neural_network:
+    hidden_layer_sizes: [100, 50]
+    max_iter: 1000
+    random_state: 42
+  
+  computational:
+    lif_params:
+      tau_m: 20.0
+      v_rest: -70.0
+      v_threshold: -50.0
+      v_reset: -80.0
+      r_m: 10.0
+
+quality_control:
+  artifact_threshold: 3.0
+  min_signal_quality: 0.5
